@@ -28,23 +28,43 @@ document.addEventListener('DOMContentLoaded', () => {
         ghToken = nuevoToken.trim();
         localStorage.setItem('gh_token_galeria', ghToken);
         alert('✨ Token guardado correctamente en tu navegador.');
+        cargarDibujos();
       }
     });
   }
 
-  // Cargar datos del JSON
-  fetch('../Atributos/json/dibujos.json')
-    .then(response => {
-      if (!response.ok) throw new Error('Error al leer dibujos.json');
-      return response.json();
-    })
-    .then(data => {
-      misDibujos = Array.isArray(data) ? data : (data.dibujos || []);
-      renderizarGridAdmin(misDibujos);
-    })
-    .catch(err => {
-      console.warn('Nota sobre dibujos.json:', err);
-    });
+  // Cargar datos del JSON (primero desde la API de GitHub, que siempre está al día)
+  async function cargarDibujos() {
+    let data = null;
+
+    if (ghToken) {
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/Atributos/json/dibujos.json`,
+          { headers: { Authorization: `token ${ghToken}`, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }
+        );
+        if (res.ok) data = await res.json();
+      } catch (e) {
+        console.warn('No se pudo leer dibujos.json desde la API de GitHub:', e);
+      }
+    }
+
+    if (!data) {
+      try {
+        const res = await fetch('../Atributos/json/dibujos.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('Error al leer dibujos.json');
+        data = await res.json();
+      } catch (err) {
+        console.warn('Nota sobre dibujos.json:', err);
+        return;
+      }
+    }
+
+    misDibujos = Array.isArray(data) ? data : (data.dibujos || []);
+    renderizarGridAdmin(misDibujos);
+  }
+
+  cargarDibujos();
 
   // Detección de archivo
   if (fileInput) {
@@ -96,15 +116,16 @@ document.addEventListener('DOMContentLoaded', () => {
       col.className = 'col-12 col-sm-6 col-md-4 col-lg-3';
       
       const rutaImg = dibujo.imagen.startsWith('../') ? dibujo.imagen : `../${dibujo.imagen}`;
+      const t = escapeHTML(dibujo.titulo ?? '');
 
       col.innerHTML = `
         <div class="card h-100 bg-dark text-white border-secondary shadow-sm card-hover" 
              style="cursor: pointer;"
              data-bs-toggle="modal" 
              data-bs-target="#uploadModal">
-          <img src="${rutaImg}" class="card-img-top" alt="${dibujo.titulo}" style="height: 180px; object-fit: cover;">
+          <img src="${rutaImg}" class="card-img-top" alt="${t}" style="height: 180px; object-fit: cover;">
           <div class="card-body p-2 d-flex flex-column justify-content-between">
-            <h6 class="font-artistic mb-1 text-truncate">${dibujo.titulo}</h6>
+            <h6 class="font-artistic mb-1 text-truncate">${t}</h6>
             <small class="text-white-50 small">${dibujo.fecha}</small>
           </div>
         </div>
@@ -171,16 +192,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function eliminarDibujoActual() {
+  async function eliminarDibujoActual() {
     if (!idEdicionActual) return;
-    if (confirm('¿Estás seguro de que deseas eliminar esta ilustración?')) {
+
+    if (!ghToken) {
+      alert("⚠️ Necesitas configurar tu Token de GitHub primero haciendo clic en el botón 'Token' de la barra superior.");
+      return;
+    }
+
+    if (!confirm('¿Estás segura de que deseas eliminar esta ilustración?')) return;
+
+    const respaldo = [...misDibujos];
+    try {
       misDibujos = misDibujos.filter(d => String(d.id) !== String(idEdicionActual));
+      await guardarCambiosEnGitHub("Eliminación de ilustración");
       renderizarGridAdmin(misDibujos);
-      guardarCambiosEnGitHub("Eliminación de ilustración");
 
       const modalEl = document.getElementById('uploadModal');
       const bootstrapModal = bootstrap.Modal.getInstance(modalEl);
       if (bootstrapModal) bootstrapModal.hide();
+    } catch (error) {
+      console.error("Error al eliminar:", error);
+      misDibujos = respaldo;
+      alert("⚠️ No se pudo eliminar. Revisa tu token o la consola.");
     }
   }
 
@@ -224,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
               titulo,
               categoria,
               fecha,
-              imagen: rutaRelativa,
+              imagen: archivoBase64 ? rutaRelativa : misDibujos[index].imagen,
               comision: esComision,
               es_concepto: esConcepto,
               descripcion,
@@ -332,5 +366,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (!response.ok) throw new Error("Error al actualizar dibujos.json en GitHub");
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>'"]/g,
+      tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+    );
   }
 });
