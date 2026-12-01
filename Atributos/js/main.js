@@ -102,6 +102,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const col = document.createElement('div');
       col.className = 'col-12 col-sm-6 col-md-4 col-lg-3 gallery-item';
 
+      const t = escapeHTML(String(dibujo.titulo ?? ''));
+      const d = escapeHTML(String(dibujo.descripcion ?? ''));
+      const l = escapeHTML(String(dibujo.lore_url ?? ''));
+
       // Badge de comisión, boceto o categoría
       let badgeTag = `<span class="badge bg-dark text-white">${dibujo.categoria}</span>`;
       if (dibujo.comision) {
@@ -112,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Enlace dinámico a Lore si existe en los datos
       const botonLore = dibujo.lore_url && dibujo.lore_url.trim() !== '' 
-        ? `<a href="${dibujo.lore_url}" target="_blank" class="btn btn-sm btn-outline-info w-100 mt-2 font-artistic" onclick="event.stopPropagation();">
+        ? `<a href="${l}" target="_blank" class="btn btn-sm btn-outline-info w-100 mt-2 font-artistic" onclick="event.stopPropagation();">
              <i class="bi bi-book me-1"></i>Ver Lore
            </a>` 
         : '';
@@ -123,20 +127,20 @@ document.addEventListener('DOMContentLoaded', () => {
              data-bs-toggle="modal" 
              data-bs-target="#artModal"
              data-id="${dibujo.id}"
-             data-title="${dibujo.titulo}"
+             data-title="${t}"
              data-category="${dibujo.categoria}"
              data-comision="${dibujo.comision}"
              data-concepto="${dibujo.es_concepto}"
              data-date="${dibujo.fecha}"
              data-img="${dibujo.imagen}"
-             data-description="${dibujo.descripcion}"
-             data-lore="${dibujo.lore_url || ''}">
+             data-description="${d}"
+             data-lore="${l}">
              
-          <img src="${dibujo.imagen}" class="card-img-top protected-image" alt="${dibujo.titulo}" style="height: 220px; object-fit: cover;">
+          <img src="${dibujo.imagen}" class="card-img-top protected-image" alt="${t}" style="height: 220px; object-fit: cover;">
           
           <div class="card-body d-flex flex-column">
-            <h5 class="card-title font-artistic h6 mb-1 text-truncate">${dibujo.titulo}</h5>
-            <p class="card-text text-white-50 small flex-grow-1 text-truncate">${dibujo.descripcion}</p>
+            <h5 class="card-title font-artistic h6 mb-1 text-truncate">${t}</h5>
+            <p class="card-text text-white-50 small flex-grow-1 text-truncate">${d}</p>
             
             <div class="d-flex justify-content-between align-items-center mt-2">
               ${badgeTag}
@@ -366,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       commentsList.scrollTop = commentsList.scrollHeight;
     }, (error) => {
-      console.error("Error al cargar comentarios de Firestore:", error);
+      console.error("Error al cargar comentarios:", error);
       commentsList.innerHTML = '<p class="text-danger small text-center my-3">Error al cargar comentarios.</p>';
     });
   }
@@ -389,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!texto) return;
 
       if (!window.dbFirestore || !window.fsMethods) {
-        alert("⚠️ Firebase aún no ha terminado de cargar. Por favor reintenta en un momento.");
+        alert("⚠️ Los comentarios aún no terminan de cargar. Intenta de nuevo en un momento.");
         return;
       }
 
