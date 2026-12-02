@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796171919951,
+    "titulo": "Wally Darling en mi estilo de dibujo",
+    "categoria": "digital",
+    "fecha": "2023-08-08",
+    "imagen": "Atributos/Dibujos/DibujoDigital/Wally Darling.jfif",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796171783063,
     "titulo": "Valquiria de la Luna",
     "categoria": "digital",
