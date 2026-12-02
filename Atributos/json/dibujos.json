@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796171783063,
+    "titulo": "Valquiria de la Luna",
+    "categoria": "digital",
+    "fecha": "2023-10-08",
+    "imagen": "Atributos/Dibujos/DibujoDigital/Valquiria de la Luna.jpg",
+    "comision": false,
+    "es_concepto": false,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796171592499,
     "titulo": "Manzana de Peluche",
     "categoria": "digital",
