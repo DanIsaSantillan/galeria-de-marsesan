@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796170419278,
+    "titulo": "Talking Tubbie",
+    "categoria": "digital",
+    "fecha": "2026-12-01",
+    "imagen": "Atributos/Dibujos/DibujoDigital/Talking Tubbie.jfif",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796170159517,
     "titulo": "Slug Tubbie",
     "categoria": "tradicional",
