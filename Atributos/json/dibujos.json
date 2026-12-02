@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796171427477,
+    "titulo": "Dibujo a carboncillo",
+    "categoria": "tradicional",
+    "fecha": "2424-05-05",
+    "imagen": "Atributos/Dibujos/DibujoMano/Valkyrie wally Ritual.jpg",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796171193722,
     "titulo": "Valkyrie Wally Gotico",
     "categoria": "tradicional",
