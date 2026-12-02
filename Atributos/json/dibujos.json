@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796170840631,
+    "titulo": "Valkyrie Wally Gotico",
+    "categoria": "tradicional",
+    "fecha": "2026-12-01",
+    "imagen": "Atributos/Dibujos/DibujoMano/Valkyrie Wally coqueto.jpg",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796170672344,
     "titulo": "Valkyrie Franny y Valkyrie Julie",
     "categoria": "digital",
