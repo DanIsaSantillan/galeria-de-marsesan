@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796171542754,
+    "titulo": "Prueba de Dibujo",
+    "categoria": "digital",
+    "fecha": "2026-11-29",
+    "imagen": "Atributos/Dibujos/DibujoDigital/Valkyrie Wally y sus postres favoritos.jpg",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796171496554,
     "titulo": "Prueba de Dibujo",
     "categoria": "digital",
