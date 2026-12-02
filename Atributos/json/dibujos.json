@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796174263368,
+    "titulo": "WHFI Blood",
+    "categoria": "tradicional",
+    "fecha": "2025-05-17",
+    "imagen": "Atributos/Dibujos/DibujoMano/WHFI Blood.jfif",
+    "comision": false,
+    "es_concepto": false,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796172676019,
     "titulo": "Welcome Home Flower Infection",
     "categoria": "tradicional",
