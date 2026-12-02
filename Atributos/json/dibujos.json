@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796171592499,
+    "titulo": "Manzana de Peluche",
+    "categoria": "digital",
+    "fecha": "2026-11-29",
+    "imagen": "Atributos/Dibujos/DibujoDigital/Valkyrie Wally y una manzana de peluche.jpg",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796171542754,
     "titulo": "Prueba de Dibujo",
     "categoria": "digital",
