@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796170936974,
+    "titulo": "Valkyrie Wally Diferente Estilo de Dibujo",
+    "categoria": "digital",
+    "fecha": "2024-01-07",
+    "imagen": "Atributos/Dibujos/DibujoDigital/Valkyrie wally diferente estilo.jfif",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796170840631,
     "titulo": "Valkyrie Wally Gotico",
     "categoria": "tradicional",
