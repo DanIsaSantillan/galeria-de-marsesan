@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796171193722,
+    "titulo": "Valkyrie Wally Gotico",
+    "categoria": "tradicional",
+    "fecha": "2024-02-08",
+    "imagen": "Atributos/Dibujos/DibujoMano/Valkyrie Wally Gótico.jpg",
+    "comision": false,
+    "es_concepto": false,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796171040350,
     "titulo": "Prueba de Dibujo",
     "categoria": "tradicional",
