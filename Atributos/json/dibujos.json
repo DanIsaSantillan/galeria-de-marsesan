@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796170672344,
+    "titulo": "Valkyrie Franny y Valkyrie Julie",
+    "categoria": "digital",
+    "fecha": "2023-12-30",
+    "imagen": "Atributos/Dibujos/DibujoDigital/Valkyrie Franny y valkyrie Julie.jfif",
+    "comision": false,
+    "es_concepto": false,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796170419278,
     "titulo": "Talking Tubbie",
     "categoria": "digital",
