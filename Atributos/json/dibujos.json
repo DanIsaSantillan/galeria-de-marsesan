@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796170159517,
+    "titulo": "Slug Tubbie",
+    "categoria": "tradicional",
+    "fecha": "2026-12-01",
+    "imagen": "Atributos/Dibujos/DibujoMano/Slug Tubbie Beta.jfif",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796170058389,
     "titulo": "Seraph Tubbie",
     "categoria": "tradicional",
