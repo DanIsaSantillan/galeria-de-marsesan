@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796170058389,
+    "titulo": "Seraph Tubbie",
+    "categoria": "tradicional",
+    "fecha": "2026-12-01",
+    "imagen": "Atributos/Dibujos/DibujoMano/Seraph tubbie.jfif",
+    "comision": false,
+    "es_concepto": false,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796169942229,
     "titulo": "Seraph Tubbie Origen",
     "categoria": "digital",
