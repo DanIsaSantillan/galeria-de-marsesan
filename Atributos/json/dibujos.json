@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796174796268,
+    "titulo": "WHFI Flor Parasita",
+    "categoria": "tradicional",
+    "fecha": "2025-05-17",
+    "imagen": "Atributos/Dibujos/DibujoMano/WHFI Flor Parasita.jfif",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796174263368,
     "titulo": "WHFI Blood",
     "categoria": "tradicional",
