@@ -1,5 +1,16 @@
 [
   {
+    "id": 1796171040350,
+    "titulo": "Prueba de Dibujo",
+    "categoria": "tradicional",
+    "fecha": "2024-01-09",
+    "imagen": "Atributos/Dibujos/DibujoMano/Valkyrie Wally Femboy.jpg",
+    "comision": false,
+    "es_concepto": true,
+    "descripcion": "",
+    "lore_url": ""
+  },
+  {
     "id": 1796170936974,
     "titulo": "Valkyrie Wally Diferente Estilo de Dibujo",
     "categoria": "digital",
