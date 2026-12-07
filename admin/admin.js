@@ -242,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const loreUrl = document.getElementById('drawLoreUrl').value;
 
       const rutaRelativa = `${folderPrefix.textContent}${nombreArchivo}`;
+      const respaldo = [...misDibujos];
 
       try {
         // 1. Si seleccionaste una nueva imagen, la subimos a la carpeta de GitHub
@@ -295,6 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       } catch (error) {
         console.error("Error al publicar:", error);
+        misDibujos = respaldo;
         alert("⚠️ Hubo un error al guardar en GitHub. Revisa la consola o verifica tu Token.");
       } finally {
         btnSave.disabled = false;
